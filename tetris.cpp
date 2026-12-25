@@ -19,6 +19,8 @@ int board[ROWS][COLS];
 int piece[4][4];
 
 int score = 0;
+int level = 1; // BONUS: Level System
+
 bool gameOver = false;
 bool paused = false;
 
@@ -247,6 +249,9 @@ void clearRows() {
     if (cleared == 2) score += 300;
     if (cleared == 3) score += 500;
     if (cleared == 4) score += 800;
+
+    // BONUS: Update level after scoring
+    level = score / 500 + 1;
 }
 
 // Place piece on board
@@ -309,6 +314,8 @@ void resetGame() {
     }
 
     score = 0;
+    level = 1; // BONUS: Reset level
+
     gameOver = false;
     paused = false;
 
@@ -352,7 +359,7 @@ void drawDigit(int x, int y, int digit) {
     }
 }
 
-// Draw score
+// Draw score and level
 void drawScore() {
 
     int digits[10];
@@ -376,6 +383,9 @@ void drawScore() {
         drawDigit(150 + (count - 1 - i) * 12, 20, digits[i]);
         i--;
     }
+
+    // BONUS: Display level
+    drawDigit(30, 20, level);
 }
 
 // Get piece colour
